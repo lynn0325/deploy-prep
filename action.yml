@@ -76,7 +76,7 @@ runs:
       env:
         SOURCE_DIR: ${{ inputs.source-dir }}
         PUBLIC_DIR: ${{ steps.paths.outputs.public-dir }}
-        INFO_FILE: ${{ inputs.source-dir }}/build-info.json
+        INFO_FILE: ${{ steps.build.outputs.info-file }}
         CONSOLE_FILE: ${{ steps.build.outputs.console-file }}
       run: |
         set -euo pipefail
