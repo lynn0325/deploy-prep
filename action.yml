@@ -1,0 +1,28 @@
+name: 'Deploy Prep'
+description: 'Prepares a web source folder for deployment, stamping build info via lynn0325/build-tool.'
+author: 'lynn0325'
+branding:
+  icon: 'package'
+  color: 'green'
+inputs:
+  source-dir:
+    description: 'Web source folder to prepare for deployment.'
+    required: false
+    default: '.'
+runs:
+  using: 'composite'
+  steps:
+    - name: Stamp build info (delegated to build-tool)
+      uses: lynn0325/build-tool@v1
+      with:
+        target-dir: ${{ inputs.source-dir }}
+    - name: Tidy web source for deployment
+      shell: bash
+      run: |
+        set -euo pipefail
+        SRC="${{ inputs.source-dir }}"
+        echo "Preparing web source in '$SRC' for deployment..."
+        # Remove dev-only artifacts (harmless tidy-up)
+        find "$SRC" -type f -name '*.map' -print -delete 2>/dev/null || true
+        find "$SRC" -type f -name '.DS_Store' -print -delete 2>/dev/null || true
+        echo "Deploy preparation complete for '$SRC'."
