@@ -16,7 +16,7 @@ runs:
   using: composite
   steps:
     # 1. Build Tool 호출
-    - name: Stamp build info and generate lab console
+    - name: Stamp build info
       id: build
       uses: lynn0325/build-tool@v1
       with:
@@ -77,13 +77,10 @@ runs:
         SOURCE_DIR: ${{ inputs.source-dir }}
         PUBLIC_DIR: ${{ steps.paths.outputs.public-dir }}
         INFO_FILE: ${{ steps.build.outputs.info-file }}
-        CONSOLE_FILE: ${{ steps.build.outputs.console-file }}
       run: |
         set -euo pipefail
 
         test -s "$INFO_FILE"
-        test -s "$CONSOLE_FILE"
-        test -s "$PUBLIC_DIR/lab-console.php"
 
         echo "===== FINAL DEPLOYMENT FILES ====="
 
