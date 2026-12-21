@@ -18,7 +18,7 @@ runs:
     # 1. Build Tool 호출
     - name: Stamp build info
       id: build
-      uses: lynn0325/build-tool@26daa57c1e5483a935146782f01444543139ed56
+      uses: lynn0325/build-tool@v1
       with:
         target-dir: ${{ inputs.source-dir }}
 
